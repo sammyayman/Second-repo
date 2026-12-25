@@ -1,4 +1,508 @@
-Line one
-Line two
-Line three
-Line Four
+Loading
+Starting cloud session
+Checkpoint
+Restore
+hello
+
+Kiro
+Hello! How can I help you today?
+
+Est. Credits Used: 0.07
+Elapsed time: 1s
+
+
+Checkpoint
+Restore
+how can i change the user name and email in git?
+
+Kiro
+Run these two commands in your terminal:
+
+bash
+
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+--global applies the change to all your repositories. If you want to set it for just the current repo, drop --global.
+
+To verify the change:
+
+bash
+
+git config --global user.name
+git config --global user.email
+Est. Credits Used: 0.08
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+HOW can i check the user name and email?
+
+Kiro
+Run these commands:
+
+bash
+
+git config user.name
+git config user.email
+Or to see all Git config settings at once:
+
+bash
+
+git config --list
+Est. Credits Used: 0.07
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+how can i move the directory in git
+
+Kiro
+Use git mv to move or rename a file/directory:
+
+bash
+
+git mv old/path new/path
+Examples:
+
+Move a folder:
+
+bash
+
+git mv src/utils src/helpers
+Move a file into a directory:
+
+bash
+
+git mv readme.txt docs/readme.txt
+After moving, commit the change:
+
+bash
+
+git commit -m "Move directory to new location"
+git mv handles both the move and the staging in one step, so Git tracks it as a rename rather than a delete + add.
+
+Est. Credits Used: 0.09
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+PS C:\Users\Lenovo\Desktop\Studies> git Git and GitHub
+git: 'Git' is not a git command. See 'git --help'.
+The most similar command is
+init
+PS C:\Users\Lenovo\Desktop\Studies> git Git and GitHub/Git
+git: 'Git' is not a git command. See 'git --help'.
+The most similar command is
+
+Kiro
+You're confusing navigating to a directory with a Git command. To move into a folder, use cd, not git:
+
+powershell
+
+cd "Git and GitHub"
+Or from anywhere, go directly to the Git folder:
+
+powershell
+
+cd "C:\Users\Lenovo\Desktop\Studies\Git and GitHub\Git"
+git mv is only for moving files inside a Git repository, not for navigating between folders. Use cd to navigate.
+
+Est. Credits Used: 0.05
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+What went wrong? : :\Users\Lenovo\Desktop\Studies\Git and GitHub\Git> git add git.txt
+PS C:\Users\Lenovo\Desktop\Studies\Git and GitHub\Git> git commit -m "Second Commit"
+On branch master
+nothing to commit, working tree clean
+PS C:\Users\Lenovo\Desktop\Studies\Git and GitHub\Git> git add git.txt
+PS C:\Users\Lenovo\Desktop\Studies\Git and GitHub\Git> git commit -m "Second Commit"
+On branch master
+nothing to commit, working tree clean
+
+Kiro
+Nothing went wrong — Git is telling you there's nothing new to commit.
+
+This happens because you haven't made any changes to git.txt since your last commit. Git only commits changes, so if the file hasn't been modified, there's nothing to record.
+
+To fix it:
+
+Open git.txt and make some changes (add or edit some text)
+Save the file
+Then run:
+bash
+
+git add git.txt
+git commit -m "Second Commit"
+You can confirm the file has unsaved changes by running:
+
+bash
+
+git status
+If it shows nothing to commit, working tree clean → no changes were made
+If it shows modified: git.txt → changes are ready to stage and commit
+Est. Credits Used: 0.09
+Elapsed time: 3s
+
+
+Checkpoint
+Restore
+how can i delete this commits
+
+Kiro
+There are two ways depending on what you want:
+
+1. Undo the last commit but keep your file changes:
+
+bash
+
+git reset --soft HEAD~1
+The commit is removed, but your changes stay staged and ready to re-commit.
+
+2. Undo the last commit and unstage the changes (but keep the files):
+
+bash
+
+git reset HEAD~1
+3. Undo the last commit and delete the changes completely:
+
+bash
+
+git reset --hard HEAD~1
+⚠️ This permanently deletes the changes in that commit.
+
+To undo multiple commits, replace 1 with the number you want to go back:
+
+bash
+
+git reset --hard HEAD~3  # removes last 3 commits
+To see your commits first and decide which to delete:
+
+bash
+
+git log --oneline
+Est. Credits Used: 0.07
+Elapsed time: 3s
+
+
+Checkpoint
+Restore
+how to change the name of commit?
+
+Kiro
+To rename the last commit:
+
+bash
+
+git commit --amend -m "New commit message"
+To rename an older commit, use interactive rebase. First find how many commits back it is:
+
+bash
+
+git log --oneline
+Then rebase back that many commits (e.g., 3 commits back):
+
+bash
+
+git rebase -i HEAD~3
+This opens an editor listing your commits:
+
+
+pick a1b2c3 Old message
+pick d4e5f6 Another commit
+pick g7h8i9 Some commit
+Change pick to reword on the commit you want to rename, save and close. Git will then prompt you to enter the new message.
+
+Est. Credits Used: 0.06
+Elapsed time: 3s
+
+
+Checkpoint
+Restore
+how to remove the chosen commit in git
+
+Kiro
+Use interactive rebase to remove a specific commit.
+
+Step 1 — Find your commits:
+
+bash
+
+git log --oneline
+Example output:
+
+
+a1b2c3 Third commit
+d4e5f6 Second commit  ← want to remove this
+g7h8i9 First commit
+Step 2 — Start interactive rebase:
+
+bash
+
+git rebase -i HEAD~3
+(replace 3 with how many commits back the target is)
+
+Step 3 — In the editor that opens:
+
+
+pick a1b2c3 Third commit
+pick d4e5f6 Second commit
+pick g7h8i9 First commit
+Change pick to drop on the commit you want to remove:
+
+
+pick a1b2c3 Third commit
+drop d4e5f6 Second commit
+pick g7h8i9 First commit
+Step 4 — Save and close the editor. Git will rewrite the history without that commit.
+
+⚠️ If you've already pushed to GitHub, you'll need to force push after:
+
+bash
+
+git push --force
+Est. Credits Used: 0.11
+Elapsed time: 3s
+
+
+Checkpoint
+Restore
+and if i want to do with 2 last commit instead
+
+Kiro
+Same process, just drop both:
+
+Step 1:
+
+bash
+
+git rebase -i HEAD~2
+Step 2 — Change both to drop:
+
+
+drop a1b2c3 Third commit
+drop d4e5f6 Second commit
+Save and close — both commits are removed.
+
+Alternatively, if the 2 commits you want to remove are the most recent ones, this is simpler:
+
+bash
+
+git reset --hard HEAD~2
+Est. Credits Used: 0.06
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+I said the last two commit NOT the first two
+
+Kiro
+My answer was already correct! HEAD~2 means the last 2 commits, not the first two.
+
+In Git, HEAD points to your most recent commit, so:
+
+HEAD~1 = last 1 commit
+HEAD~2 = last 2 commits
+So this removes the last 2 commits:
+
+bash
+
+git reset --hard HEAD~2
+And git rebase -i HEAD~2 also opens the last 2 commits in the editor for you to drop.
+
+Est. Credits Used: 0.06
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+say 7th commit and 6th commit
+
+Kiro
+Use interactive rebase going back 7 commits:
+
+bash
+
+git rebase -i HEAD~7
+You'll see all 7 commits listed. Change pick to drop on the 6th and 7th:
+
+
+pick a1b2c3 1st commit
+pick b2c3d4 2nd commit
+pick c3d4e5 3rd commit
+pick d4e5f6 4th commit
+pick e5f6g7 5th commit
+drop f6g7h8 6th commit
+drop g7h8i9 7th commit
+Save and close — both are removed.
+
+Note: In the rebase editor, commits are listed oldest at the top, newest at the bottom. So the 6th and 7th commits appear near the bottom of the list.
+
+Est. Credits Used: 0.07
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+fatal: invalid upstream 'HEAD~7'
+
+Kiro
+This error means you have fewer than 7 commits in your repository.
+
+Check how many commits you actually have:
+
+bash
+
+git log --oneline
+Then use that number. For example, if you have 4 commits:
+
+bash
+
+git rebase -i HEAD~4
+This will show all your commits and you can drop whichever ones you want.
+
+Est. Credits Used: 0.06
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+Save and close — both commits are removed. HOW exactly?
+
+Kiro
+It depends on which editor Git opens. The most common ones:
+
+Vim (most common on Git):
+
+Press I to enter edit mode
+Make your changes (change pick to drop)
+Press Esc
+Type :wq and press Enter
+Nano:
+
+Make your changes directly
+Press Ctrl + O to save
+Press Enter to confirm
+Press Ctrl + X to exit
+VS Code (if Git is configured to use it):
+
+Make your changes
+Save with Ctrl + S
+Close the tab
+To set VS Code as your default Git editor so it's easier next time:
+
+bash
+
+git config --global core.editor "code --wait"
+Est. Credits Used: 0.07
+Elapsed time: 4s
+
+
+Checkpoint
+Restore
+and if i want to rename a selected commit
+
+Kiro
+Same process with interactive rebase, but use reword instead of drop:
+
+Step 1:
+
+bash
+
+git rebase -i HEAD~4
+Step 2 — Change pick to reword on the target commit:
+
+
+pick a1b2c3 1st commit
+pick b2c3d4 2nd commit
+reword c3d4e5 3rd commit
+pick d4e5f6 4th commit
+Step 3 — Save and close the editor.
+
+Step 4 — Git will automatically open the editor again just for that commit's message. Edit the message, then save and close again.
+
+Done — only that commit's message is changed.
+
+Est. Credits Used: 0.1
+Elapsed time: 2s
+
+
+Checkpoint
+Restore
+please list and summerise all git code learnd so far
+
+Kiro
+Here's a summary of everything covered:
+
+Configuration
+bash
+
+git config --global user.name "Your Name"     # Set username
+git config --global user.email "your@email.com"  # Set email
+git config user.name                           # Check username
+git config user.email                          # Check email
+git config --list                              # See all settings
+git config --global core.editor "code --wait" # Set VS Code as editor
+Navigation
+bash
+
+cd "folder name"   # Move into a folder
+Tracking & Committing
+bash
+
+git status                        # Check file changes
+git add filename.txt              # Stage a file
+git commit -m "message"           # Commit staged changes
+Viewing History
+bash
+
+git log --oneline    # See all commits in short form
+Undoing Commits
+bash
+
+git reset --soft HEAD~1    # Undo last commit, keep changes staged
+git reset HEAD~1           # Undo last commit, unstage changes
+git reset --hard HEAD~1    # Undo last commit, delete changes permanently
+git reset --hard HEAD~3    # Undo last 3 commits
+Editing Commits (Interactive Rebase)
+bash
+
+git rebase -i HEAD~3    # Open last 3 commits in editor
+Inside the editor:
+
+Keyword	Action
+pick	Keep commit as is
+drop	Delete the commit
+reword	Rename the commit
+Rename Last Commit
+bash
+
+git commit --amend -m "New message"
+Moving Files
+bash
+
+git mv old/path new/path    # Move or rename a file/directory
+After Rewriting History
+bash
+
+git push --force    # Force push if already pushed to GitHub
+Est. Credits Used: 0.1
+Elapsed time: 5s
+
+
+
+
+
+
+
+
+Auto
+
+Default
+
